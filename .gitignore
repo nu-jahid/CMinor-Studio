@@ -28,3 +28,7 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Early development outputs
+/sample_tokens.txt
+/test_results.txt
