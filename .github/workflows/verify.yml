@@ -1,0 +1,49 @@
+name: Compiler verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Clear copied verification outputs from this runner
+        run: rm -rf evidence/m45 evidence/m6 evidence/release
+      - name: Install approved toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 llvm gcc binutils build-essential libc6-dev make git
+          uname -srm
+          python3 --version
+          llc --version
+          gcc --version
+      - name: Run full compiler verification
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          make verify 2>&1 | tee evidence/ci_verification.txt
+      - name: Upload observed CI results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiler-verification-${{ github.run_id }}
+          path: |
+            evidence/ci_verification.txt
+            evidence/m45/
+            evidence/m6/
+            evidence/release/
+          if-no-files-found: warn
+          retention-days: 14
