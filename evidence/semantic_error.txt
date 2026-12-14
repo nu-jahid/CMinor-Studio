@@ -1,0 +1,1 @@
+examples/semantic_error.cm:3:16: error [NAME_ERROR]: undeclared name 'missing'

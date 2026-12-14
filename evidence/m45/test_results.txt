@@ -1,0 +1,58 @@
+test_dump_emit_and_options (test_ir_backend.DriverTests.test_dump_emit_and_options) ... ok
+test_missing_backend_preserves_assembly (test_ir_backend.DriverTests.test_missing_backend_preserves_assembly) ... ok
+test_source_error_preserves_assembly (test_ir_backend.DriverTests.test_source_error_preserves_assembly) ... ok
+test_all_cases_lower (test_ir_backend.IRTests.test_all_cases_lower) ... ok
+test_llvm_signed_ops (test_ir_backend.IRTests.test_llvm_signed_ops) ... ok
+test_sequencing (test_ir_backend.IRTests.test_sequencing) ... ok
+test_short_circuit_blocks (test_ir_backend.IRTests.test_short_circuit_blocks) ... ok
+test_native_cases (test_ir_backend.NativeTests.test_native_cases) ...   native demo: exit=0, expected=0
+  native precedence: exit=0, expected=0
+  native factorial: exit=0, expected=0
+  native mutual: exit=0, expected=0
+  native void_calls: exit=0, expected=0
+  native six_args: exit=0, expected=0
+  native shadow_continue: exit=0, expected=0
+  native short_circuit: exit=0, expected=0
+  native nested_logic: exit=0, expected=0
+  native sequenced_binary: exit=0, expected=0
+  native sequenced_args: exit=0, expected=0
+  native assign_chain: exit=0, expected=0
+  native signed: exit=0, expected=0
+  native bool: exit=0, expected=0
+  native for_omissions: exit=0, expected=0
+  native while_continue: exit=0, expected=0
+  native nested_loops: exit=0, expected=0
+  native early_returns: exit=0, expected=0
+  native void_loop_clauses: exit=0, expected=0
+  native nonzero_exit: exit=30, expected=30
+  native int_min_computed: exit=0, expected=0
+  native call_mangled: exit=0, expected=0
+ok
+test_errors (test_lexer.LexerTests.test_errors) ... ok
+test_locations (test_lexer.LexerTests.test_locations) ... ok
+test_valid (test_lexer.LexerTests.test_valid) ... ok
+test_associativity (test_parser.ParserTests.test_associativity) ... ok
+test_dangling_else (test_parser.ParserTests.test_dangling_else) ... ok
+test_deterministic_dump (test_parser.ParserTests.test_deterministic_dump) ... ok
+test_group_and_span (test_parser.ParserTests.test_group_and_span) ... ok
+test_invalid_forms (test_parser.ParserTests.test_invalid_forms) ... ok
+test_nesting_minimum (test_parser.ParserTests.test_nesting_minimum) ... ok
+test_precedence (test_parser.ParserTests.test_precedence) ... ok
+test_prototypes (test_parser.ParserTests.test_prototypes) ... ok
+test_valid_forms (test_parser.ParserTests.test_valid_forms) ... ok
+test_annotations (test_semantics.SemanticTests.test_annotations) ... ok
+test_calls (test_semantics.SemanticTests.test_calls) ... ok
+test_cli_check_and_errors (test_semantics.SemanticTests.test_cli_check_and_errors) ... ok
+test_deterministic_symbols (test_semantics.SemanticTests.test_deterministic_symbols) ... ok
+test_loop_control (test_semantics.SemanticTests.test_loop_control) ... ok
+test_minimum_scope_capacity (test_semantics.SemanticTests.test_minimum_scope_capacity) ... ok
+test_names (test_semantics.SemanticTests.test_names) ... ok
+test_return_rules (test_semantics.SemanticTests.test_return_rules) ... ok
+test_shadowing_and_resolution (test_semantics.SemanticTests.test_shadowing_and_resolution) ... ok
+test_types (test_semantics.SemanticTests.test_types) ... ok
+test_valid_programs (test_semantics.SemanticTests.test_valid_programs) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.871s
+
+OK

@@ -1,0 +1,24 @@
+{
+  "language": "C Minor SRS v1.0",
+  "compiler_version": "0.6",
+  "target": "Linux x86-64, System V AMD64 ABI, ELF",
+  "backend": "llvm",
+  "backend_version": "Ubuntu LLVM version 21.1.8",
+  "input": "one .cm or .c file",
+  "types": [
+    "int (signed 32-bit)",
+    "void return"
+  ],
+  "parameters_max": 6,
+  "preprocessing": false,
+  "line_splicing": false,
+  "exclusions": "globals, arrays, pointers, extra types, external calls, strings, ++/--, bitwise operators, full C23",
+  "resource_limits": {
+    "parameters_max": 6,
+    "fixed_source_byte_cap": null,
+    "fixed_token_cap": null,
+    "other_limits": "Python recursion and available memory; controlled LIMIT_ERROR where possible",
+    "baseline_capacity_tests": "See evidence/m6/results.txt for locally observed boundary tests (32 KiB, 4000 tokens, 16 nesting levels, 32 functions, 64 locals, 2048-character line)."
+  },
+  "optional_extensions": []
+}

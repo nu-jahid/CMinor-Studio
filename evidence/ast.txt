@@ -1,0 +1,79 @@
+Program [1:1-13:1]
+  functions: [2]
+    Function [1:1-3:2]
+      name: 'square'
+      return_type: 'int'
+      params: [1]
+        Parameter [1:12-1:17]
+          name: 'n'
+          type: 'int'
+      body: Block [1:19-3:2]
+        items: [1]
+          Return [2:5-2:18]
+            value: Binary [2:12-2:17]
+              op: '*'
+              left: Identifier [2:12-2:13]
+                name: 'n'
+              right: Identifier [2:16-2:17]
+                name: 'n'
+    Function [5:1-12:2]
+      name: 'main'
+      return_type: 'int'
+      params: [0]
+      body: Block [5:16-12:2]
+        items: [4]
+          Local [6:5-6:19]
+            name: 'total'
+            type: 'int'
+            init: Integer [6:17-6:18]
+              value: 0
+          For [7:5-9:6]
+            init: Local [7:10-7:20]
+              name: 'i'
+              type: 'int'
+              init: Integer [7:18-7:19]
+                value: 1
+            condition: Binary [7:21-7:27]
+              op: '<='
+              left: Identifier [7:21-7:22]
+                name: 'i'
+              right: Integer [7:26-7:27]
+                value: 3
+            update: Assign [7:29-7:38]
+              target: Identifier [7:29-7:30]
+                name: 'i'
+              value: Binary [7:33-7:38]
+                op: '+'
+                left: Identifier [7:33-7:34]
+                  name: 'i'
+                right: Integer [7:37-7:38]
+                  value: 1
+            body: Block [7:40-9:6]
+              items: [1]
+                ExpressionStatement [8:9-8:35]
+                  value: Assign [8:9-8:34]
+                    target: Identifier [8:9-8:14]
+                      name: 'total'
+                    value: Binary [8:17-8:34]
+                      op: '+'
+                      left: Identifier [8:17-8:22]
+                        name: 'total'
+                      right: Call [8:25-8:34]
+                        name: 'square'
+                        args: [1]
+                          Identifier [8:32-8:33]
+                            name: 'i'
+          If [10:5-10:31]
+            condition: Binary [10:9-10:20]
+              op: '!='
+              left: Identifier [10:9-10:14]
+                name: 'total'
+              right: Integer [10:18-10:20]
+                value: 14
+            then: Return [10:22-10:31]
+              value: Integer [10:29-10:30]
+                value: 1
+            otherwise: None
+          Return [11:5-11:14]
+            value: Integer [11:12-11:13]
+              value: 0

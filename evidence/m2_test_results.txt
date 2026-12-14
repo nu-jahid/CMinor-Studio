@@ -1,0 +1,17 @@
+test_errors (test_lexer.LexerTests.test_errors) ... ok
+test_locations (test_lexer.LexerTests.test_locations) ... ok
+test_valid (test_lexer.LexerTests.test_valid) ... ok
+test_associativity (test_parser.ParserTests.test_associativity) ... ok
+test_dangling_else (test_parser.ParserTests.test_dangling_else) ... ok
+test_deterministic_dump (test_parser.ParserTests.test_deterministic_dump) ... ok
+test_group_and_span (test_parser.ParserTests.test_group_and_span) ... ok
+test_invalid_forms (test_parser.ParserTests.test_invalid_forms) ... ok
+test_nesting_minimum (test_parser.ParserTests.test_nesting_minimum) ... ok
+test_precedence (test_parser.ParserTests.test_precedence) ... ok
+test_prototypes (test_parser.ParserTests.test_prototypes) ... ok
+test_valid_forms (test_parser.ParserTests.test_valid_forms) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.003s
+
+OK

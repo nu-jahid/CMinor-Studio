@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+
+# Backups and previous updates
+*.zip
+/cminor_starter/
+/cminor_backup*/
+
+# Temporary build files
+/demo
+/demo.o
+/demo.s
+/smoke
+/smoke.o
+/smoke.s
+
+# Private configuration
+.env
+.env.*
+*.pem
+.vscode/
+
+# Temporary system files
+*.tmp
+.DS_Store
+Thumbs.db

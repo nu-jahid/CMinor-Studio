@@ -1,0 +1,178 @@
+PASS positive   demo: exit 0
+PASS positive   precedence: exit 0
+PASS positive   factorial: exit 0
+PASS positive   mutual: exit 0
+PASS positive   void_calls: exit 0
+PASS positive   six_args: exit 0
+PASS positive   shadow_continue: exit 0
+PASS positive   short_circuit: exit 0
+PASS positive   nested_logic: exit 0
+PASS positive   sequenced_binary: exit 0
+PASS positive   sequenced_args: exit 0
+PASS positive   assign_chain: exit 0
+PASS positive   signed: exit 0
+PASS positive   bool: exit 0
+PASS positive   for_omissions: exit 0
+PASS positive   while_continue: exit 0
+PASS positive   nested_loops: exit 0
+PASS positive   early_returns: exit 0
+PASS positive   void_loop_clauses: exit 0
+PASS positive   nonzero_exit: exit 30
+PASS positive   int_min_computed: exit 0
+PASS positive   call_mangled: exit 0
+PASS positive   crlf_comment: exit 0
+PASS positive   long_line: exit 0
+PASS positive   large_input_tokens: exit 0
+PASS positive   nesting: exit 0
+PASS positive   locals_64: exit 0
+PASS positive   functions_32: exit 0
+PASS positive   prototype_names: exit 0
+PASS positive   max_int: exit 0
+PASS positive   unary_and_null: exit 0
+PASS negative   directive: exit 1, UNSUPPORTED_PREPROCESSING_DIRECTIVE
+PASS negative   digraph_directive: exit 1, UNSUPPORTED_PREPROCESSING_DIRECTIVE
+PASS negative   inline_hash: exit 1, LEXICAL_ERROR
+PASS negative   splice: exit 1, UNSUPPORTED_LINE_SPLICING
+PASS negative   splice_crlf: exit 1, UNSUPPORTED_LINE_SPLICING
+PASS negative   comment: exit 1, LEXICAL_ERROR
+PASS negative   non_ascii: exit 1, LEXICAL_ERROR
+PASS negative   unknown: exit 1, LEXICAL_ERROR
+PASS negative   leading_zero: exit 1, UNSUPPORTED_FEATURE
+PASS negative   hex: exit 1, UNSUPPORTED_FEATURE
+PASS negative   binary: exit 1, UNSUPPORTED_FEATURE
+PASS negative   suffix: exit 1, UNSUPPORTED_FEATURE
+PASS negative   float_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   overflow_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   minus_min_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   array: exit 1, UNSUPPORTED_FEATURE
+PASS negative   pointer: exit 1, UNSUPPORTED_FEATURE
+PASS negative   float_type: exit 1, UNSUPPORTED_FEATURE
+PASS negative   string: exit 1, UNSUPPORTED_FEATURE
+PASS negative   increment: exit 1, UNSUPPORTED_FEATURE
+PASS negative   shift: exit 1, UNSUPPORTED_FEATURE
+PASS negative   global: exit 1, UNSUPPORTED_FEATURE
+PASS negative   missing_semicolon: exit 1, SYNTAX_ERROR
+PASS negative   unbraced_decl: exit 1, SYNTAX_ERROR
+PASS negative   missing_param_name: exit 1, SYNTAX_ERROR
+PASS negative   duplicate: exit 1, NAME_ERROR
+PASS negative   undeclared: exit 1, NAME_ERROR
+PASS negative   scope_escape: exit 1, NAME_ERROR
+PASS negative   forward_call: exit 1, NAME_ERROR
+PASS negative   unresolved: exit 1, NAME_ERROR
+PASS negative   invalid_assign: exit 1, TYPE_ERROR
+PASS negative   void_value: exit 1, TYPE_ERROR
+PASS negative   incompatible: exit 1, TYPE_ERROR
+PASS negative   wrong_arity: exit 1, CALL_ERROR
+PASS negative   main_signature: exit 1, CALL_ERROR
+PASS negative   break_outside: exit 1, CONTROL_FLOW_ERROR
+PASS negative   continue_outside: exit 1, CONTROL_FLOW_ERROR
+PASS negative   final_return: exit 1, RETURN_ERROR
+PASS negative   empty_return: exit 1, RETURN_ERROR
+PASS negative   void_return: exit 1, RETURN_ERROR
+PASS robustness mutation_000: exit 1, LEXICAL_ERROR
+PASS robustness mutation_001: exit 1, SYNTAX_ERROR
+PASS robustness mutation_002: exit 1, NAME_ERROR
+PASS robustness mutation_003: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_004: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_005: exit 1, LEXICAL_ERROR
+PASS robustness mutation_006: exit 1, SYNTAX_ERROR
+PASS robustness mutation_007: exit 1, NAME_ERROR
+PASS robustness mutation_008: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_009: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_010: exit 1, LEXICAL_ERROR
+PASS robustness mutation_011: exit 1, SYNTAX_ERROR
+PASS robustness mutation_012: exit 1, NAME_ERROR
+PASS robustness mutation_013: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_014: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_015: exit 1, LEXICAL_ERROR
+PASS robustness mutation_016: exit 1, SYNTAX_ERROR
+PASS robustness mutation_017: exit 1, NAME_ERROR
+PASS robustness mutation_018: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_019: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_020: exit 1, LEXICAL_ERROR
+PASS robustness mutation_021: exit 1, SYNTAX_ERROR
+PASS robustness mutation_022: exit 1, NAME_ERROR
+PASS robustness mutation_023: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_024: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_025: exit 1, LEXICAL_ERROR
+PASS robustness mutation_026: exit 1, SYNTAX_ERROR
+PASS robustness mutation_027: exit 1, NAME_ERROR
+PASS robustness mutation_028: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_029: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_030: exit 1, LEXICAL_ERROR
+PASS robustness mutation_031: exit 1, SYNTAX_ERROR
+PASS robustness mutation_032: exit 1, NAME_ERROR
+PASS robustness mutation_033: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_034: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_035: exit 1, LEXICAL_ERROR
+PASS robustness mutation_036: exit 1, SYNTAX_ERROR
+PASS robustness mutation_037: exit 1, NAME_ERROR
+PASS robustness mutation_038: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_039: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_040: exit 1, LEXICAL_ERROR
+PASS robustness mutation_041: exit 1, SYNTAX_ERROR
+PASS robustness mutation_042: exit 1, NAME_ERROR
+PASS robustness mutation_043: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_044: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_045: exit 1, LEXICAL_ERROR
+PASS robustness mutation_046: exit 1, SYNTAX_ERROR
+PASS robustness mutation_047: exit 1, NAME_ERROR
+PASS robustness mutation_048: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_049: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_050: exit 1, LEXICAL_ERROR
+PASS robustness mutation_051: exit 1, SYNTAX_ERROR
+PASS robustness mutation_052: exit 1, NAME_ERROR
+PASS robustness mutation_053: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_054: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_055: exit 1, LEXICAL_ERROR
+PASS robustness mutation_056: exit 1, SYNTAX_ERROR
+PASS robustness mutation_057: exit 1, NAME_ERROR
+PASS robustness mutation_058: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_059: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_060: exit 1, LEXICAL_ERROR
+PASS robustness mutation_061: exit 1, SYNTAX_ERROR
+PASS robustness mutation_062: exit 1, NAME_ERROR
+PASS robustness mutation_063: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_064: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_065: exit 1, LEXICAL_ERROR
+PASS robustness mutation_066: exit 1, SYNTAX_ERROR
+PASS robustness mutation_067: exit 1, NAME_ERROR
+PASS robustness mutation_068: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_069: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_070: exit 1, LEXICAL_ERROR
+PASS robustness mutation_071: exit 1, SYNTAX_ERROR
+PASS robustness mutation_072: exit 1, NAME_ERROR
+PASS robustness mutation_073: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_074: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_075: exit 1, LEXICAL_ERROR
+PASS robustness mutation_076: exit 1, SYNTAX_ERROR
+PASS robustness mutation_077: exit 1, NAME_ERROR
+PASS robustness mutation_078: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_079: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_080: exit 1, LEXICAL_ERROR
+PASS robustness mutation_081: exit 1, SYNTAX_ERROR
+PASS robustness mutation_082: exit 1, NAME_ERROR
+PASS robustness mutation_083: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_084: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_085: exit 1, LEXICAL_ERROR
+PASS robustness mutation_086: exit 1, SYNTAX_ERROR
+PASS robustness mutation_087: exit 1, NAME_ERROR
+PASS robustness mutation_088: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_089: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_090: exit 1, LEXICAL_ERROR
+PASS robustness mutation_091: exit 1, SYNTAX_ERROR
+PASS robustness mutation_092: exit 1, NAME_ERROR
+PASS robustness mutation_093: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_094: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_095: exit 1, LEXICAL_ERROR
+PASS robustness mutation_096: exit 1, SYNTAX_ERROR
+PASS robustness mutation_097: exit 1, NAME_ERROR
+PASS robustness mutation_098: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_099: exit 1, UNSUPPORTED_FEATURE
+
+FULL NATIVE CASE RUN
+Large test source: 37710 bytes; 4217 tokens
+positive: 31/31 passed
+negative: 40/40 passed
+robustness: 100/100 passed
+TOTAL: 171/171 passed

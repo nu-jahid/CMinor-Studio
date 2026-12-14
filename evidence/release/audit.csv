@@ -1,0 +1,24 @@
+check,expected,observed,status
+help,"exit 0, usage",exit 0,PASS
+version,"exit 0, 0.6",cminorcc learning scaffold 0.6,PASS
+capabilities,LLVM and target and limits reported,"{   ""language"": ""C Minor SRS v1.0"",   ""compiler_version"": ""0.6"",   ""target"": ""Linux x86-64, System V AMD64 ABI, ELF"",   ""backend"": ""llvm"",   ""backend_version"": ""Ubuntu LLVM version 21.1.8"",   ""input"": ""one .cm or .c file"",   ""types"": [     ""int (signed 32-bit)"",     ""void return""   ],   ""parameters_max"": 6,   ""preprocessing"": false,   ""line_splicin",PASS
+missing source file,exit 1 IO_ERROR,exit 1; error [IO_ERROR]: [Errno 2] No such file or directory: '/tmp/cminor-release-apbuk5u3/absent.cm',PASS
+two input files,exit 2 COMMAND_ERROR,"exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    ",PASS
+mutually exclusive actions,exit 2 COMMAND_ERROR,"exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    ",PASS
+unsupported backend,exit 2 COMMAND_ERROR,"exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    ",PASS
+check without backend,exit 0,exit 0; ,PASS
+deterministic stage dumps,identical outputs and no assembly,five identical stage outputs; no .s created,PASS
+backend output preservation,exit 1 BACKEND_ERROR; old .s unchanged; no temp files,exit 1; preserved=True,PASS
+invalid output directory,exit 1 IO_ERROR,exit 1; error [IO_ERROR]: [Errno 2] No such file or directory: '/tmp/cminor-release-apbuk5u3/missing_directory/.cminor-hc71443p',PASS
+unwritable output preserves old file,"exit 1 IO_ERROR, old .s unchanged (regular user)",exit 1; old output preserved=True,PASS
+deterministic default assembly,two successful identical .s outputs,exits 0/0; 2038 bytes,PASS
+structured filename handling,valid .c path with shell metacharacters compiles,exit 0; metacharacter filename compiled as data,PASS

@@ -1,0 +1,269 @@
+python3 -m compileall -q compiler studio.py
+chmod +x cminorcc
+bash scripts/verify_m45.sh
+cminorcc learning scaffold 0.6
+Demo executable exit status: 0
+test_dump_emit_and_options (test_ir_backend.DriverTests.test_dump_emit_and_options) ... ok
+test_missing_backend_preserves_assembly (test_ir_backend.DriverTests.test_missing_backend_preserves_assembly) ... ok
+test_source_error_preserves_assembly (test_ir_backend.DriverTests.test_source_error_preserves_assembly) ... ok
+test_all_cases_lower (test_ir_backend.IRTests.test_all_cases_lower) ... ok
+test_llvm_signed_ops (test_ir_backend.IRTests.test_llvm_signed_ops) ... ok
+test_sequencing (test_ir_backend.IRTests.test_sequencing) ... ok
+test_short_circuit_blocks (test_ir_backend.IRTests.test_short_circuit_blocks) ... ok
+test_native_cases (test_ir_backend.NativeTests.test_native_cases) ...   native demo: exit=0, expected=0
+  native precedence: exit=0, expected=0
+  native factorial: exit=0, expected=0
+  native mutual: exit=0, expected=0
+  native void_calls: exit=0, expected=0
+  native six_args: exit=0, expected=0
+  native shadow_continue: exit=0, expected=0
+  native short_circuit: exit=0, expected=0
+  native nested_logic: exit=0, expected=0
+  native sequenced_binary: exit=0, expected=0
+  native sequenced_args: exit=0, expected=0
+  native assign_chain: exit=0, expected=0
+  native signed: exit=0, expected=0
+  native bool: exit=0, expected=0
+  native for_omissions: exit=0, expected=0
+  native while_continue: exit=0, expected=0
+  native nested_loops: exit=0, expected=0
+  native early_returns: exit=0, expected=0
+  native void_loop_clauses: exit=0, expected=0
+  native nonzero_exit: exit=30, expected=30
+  native int_min_computed: exit=0, expected=0
+  native call_mangled: exit=0, expected=0
+ok
+test_errors (test_lexer.LexerTests.test_errors) ... ok
+test_locations (test_lexer.LexerTests.test_locations) ... ok
+test_valid (test_lexer.LexerTests.test_valid) ... ok
+test_associativity (test_parser.ParserTests.test_associativity) ... ok
+test_dangling_else (test_parser.ParserTests.test_dangling_else) ... ok
+test_deterministic_dump (test_parser.ParserTests.test_deterministic_dump) ... ok
+test_group_and_span (test_parser.ParserTests.test_group_and_span) ... ok
+test_invalid_forms (test_parser.ParserTests.test_invalid_forms) ... ok
+test_nesting_minimum (test_parser.ParserTests.test_nesting_minimum) ... ok
+test_precedence (test_parser.ParserTests.test_precedence) ... ok
+test_prototypes (test_parser.ParserTests.test_prototypes) ... ok
+test_valid_forms (test_parser.ParserTests.test_valid_forms) ... ok
+test_annotations (test_semantics.SemanticTests.test_annotations) ... ok
+test_calls (test_semantics.SemanticTests.test_calls) ... ok
+test_cli_check_and_errors (test_semantics.SemanticTests.test_cli_check_and_errors) ... ok
+test_deterministic_symbols (test_semantics.SemanticTests.test_deterministic_symbols) ... ok
+test_loop_control (test_semantics.SemanticTests.test_loop_control) ... ok
+test_minimum_scope_capacity (test_semantics.SemanticTests.test_minimum_scope_capacity) ... ok
+test_names (test_semantics.SemanticTests.test_names) ... ok
+test_return_rules (test_semantics.SemanticTests.test_return_rules) ... ok
+test_shadowing_and_resolution (test_semantics.SemanticTests.test_shadowing_and_resolution) ... ok
+test_types (test_semantics.SemanticTests.test_types) ... ok
+test_valid_programs (test_semantics.SemanticTests.test_valid_programs) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.871s
+
+OK
+
+M4/M5 verification finished. See evidence/m45/.
+bash scripts/verify_m6.sh
+PASS positive   demo: exit 0
+PASS positive   precedence: exit 0
+PASS positive   factorial: exit 0
+PASS positive   mutual: exit 0
+PASS positive   void_calls: exit 0
+PASS positive   six_args: exit 0
+PASS positive   shadow_continue: exit 0
+PASS positive   short_circuit: exit 0
+PASS positive   nested_logic: exit 0
+PASS positive   sequenced_binary: exit 0
+PASS positive   sequenced_args: exit 0
+PASS positive   assign_chain: exit 0
+PASS positive   signed: exit 0
+PASS positive   bool: exit 0
+PASS positive   for_omissions: exit 0
+PASS positive   while_continue: exit 0
+PASS positive   nested_loops: exit 0
+PASS positive   early_returns: exit 0
+PASS positive   void_loop_clauses: exit 0
+PASS positive   nonzero_exit: exit 30
+PASS positive   int_min_computed: exit 0
+PASS positive   call_mangled: exit 0
+PASS positive   crlf_comment: exit 0
+PASS positive   long_line: exit 0
+PASS positive   large_input_tokens: exit 0
+PASS positive   nesting: exit 0
+PASS positive   locals_64: exit 0
+PASS positive   functions_32: exit 0
+PASS positive   prototype_names: exit 0
+PASS positive   max_int: exit 0
+PASS positive   unary_and_null: exit 0
+PASS negative   directive: exit 1, UNSUPPORTED_PREPROCESSING_DIRECTIVE
+PASS negative   digraph_directive: exit 1, UNSUPPORTED_PREPROCESSING_DIRECTIVE
+PASS negative   inline_hash: exit 1, LEXICAL_ERROR
+PASS negative   splice: exit 1, UNSUPPORTED_LINE_SPLICING
+PASS negative   splice_crlf: exit 1, UNSUPPORTED_LINE_SPLICING
+PASS negative   comment: exit 1, LEXICAL_ERROR
+PASS negative   non_ascii: exit 1, LEXICAL_ERROR
+PASS negative   unknown: exit 1, LEXICAL_ERROR
+PASS negative   leading_zero: exit 1, UNSUPPORTED_FEATURE
+PASS negative   hex: exit 1, UNSUPPORTED_FEATURE
+PASS negative   binary: exit 1, UNSUPPORTED_FEATURE
+PASS negative   suffix: exit 1, UNSUPPORTED_FEATURE
+PASS negative   float_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   overflow_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   minus_min_literal: exit 1, UNSUPPORTED_FEATURE
+PASS negative   array: exit 1, UNSUPPORTED_FEATURE
+PASS negative   pointer: exit 1, UNSUPPORTED_FEATURE
+PASS negative   float_type: exit 1, UNSUPPORTED_FEATURE
+PASS negative   string: exit 1, UNSUPPORTED_FEATURE
+PASS negative   increment: exit 1, UNSUPPORTED_FEATURE
+PASS negative   shift: exit 1, UNSUPPORTED_FEATURE
+PASS negative   global: exit 1, UNSUPPORTED_FEATURE
+PASS negative   missing_semicolon: exit 1, SYNTAX_ERROR
+PASS negative   unbraced_decl: exit 1, SYNTAX_ERROR
+PASS negative   missing_param_name: exit 1, SYNTAX_ERROR
+PASS negative   duplicate: exit 1, NAME_ERROR
+PASS negative   undeclared: exit 1, NAME_ERROR
+PASS negative   scope_escape: exit 1, NAME_ERROR
+PASS negative   forward_call: exit 1, NAME_ERROR
+PASS negative   unresolved: exit 1, NAME_ERROR
+PASS negative   invalid_assign: exit 1, TYPE_ERROR
+PASS negative   void_value: exit 1, TYPE_ERROR
+PASS negative   incompatible: exit 1, TYPE_ERROR
+PASS negative   wrong_arity: exit 1, CALL_ERROR
+PASS negative   main_signature: exit 1, CALL_ERROR
+PASS negative   break_outside: exit 1, CONTROL_FLOW_ERROR
+PASS negative   continue_outside: exit 1, CONTROL_FLOW_ERROR
+PASS negative   final_return: exit 1, RETURN_ERROR
+PASS negative   empty_return: exit 1, RETURN_ERROR
+PASS negative   void_return: exit 1, RETURN_ERROR
+PASS robustness mutation_000: exit 1, LEXICAL_ERROR
+PASS robustness mutation_001: exit 1, SYNTAX_ERROR
+PASS robustness mutation_002: exit 1, NAME_ERROR
+PASS robustness mutation_003: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_004: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_005: exit 1, LEXICAL_ERROR
+PASS robustness mutation_006: exit 1, SYNTAX_ERROR
+PASS robustness mutation_007: exit 1, NAME_ERROR
+PASS robustness mutation_008: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_009: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_010: exit 1, LEXICAL_ERROR
+PASS robustness mutation_011: exit 1, SYNTAX_ERROR
+PASS robustness mutation_012: exit 1, NAME_ERROR
+PASS robustness mutation_013: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_014: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_015: exit 1, LEXICAL_ERROR
+PASS robustness mutation_016: exit 1, SYNTAX_ERROR
+PASS robustness mutation_017: exit 1, NAME_ERROR
+PASS robustness mutation_018: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_019: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_020: exit 1, LEXICAL_ERROR
+PASS robustness mutation_021: exit 1, SYNTAX_ERROR
+PASS robustness mutation_022: exit 1, NAME_ERROR
+PASS robustness mutation_023: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_024: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_025: exit 1, LEXICAL_ERROR
+PASS robustness mutation_026: exit 1, SYNTAX_ERROR
+PASS robustness mutation_027: exit 1, NAME_ERROR
+PASS robustness mutation_028: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_029: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_030: exit 1, LEXICAL_ERROR
+PASS robustness mutation_031: exit 1, SYNTAX_ERROR
+PASS robustness mutation_032: exit 1, NAME_ERROR
+PASS robustness mutation_033: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_034: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_035: exit 1, LEXICAL_ERROR
+PASS robustness mutation_036: exit 1, SYNTAX_ERROR
+PASS robustness mutation_037: exit 1, NAME_ERROR
+PASS robustness mutation_038: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_039: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_040: exit 1, LEXICAL_ERROR
+PASS robustness mutation_041: exit 1, SYNTAX_ERROR
+PASS robustness mutation_042: exit 1, NAME_ERROR
+PASS robustness mutation_043: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_044: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_045: exit 1, LEXICAL_ERROR
+PASS robustness mutation_046: exit 1, SYNTAX_ERROR
+PASS robustness mutation_047: exit 1, NAME_ERROR
+PASS robustness mutation_048: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_049: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_050: exit 1, LEXICAL_ERROR
+PASS robustness mutation_051: exit 1, SYNTAX_ERROR
+PASS robustness mutation_052: exit 1, NAME_ERROR
+PASS robustness mutation_053: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_054: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_055: exit 1, LEXICAL_ERROR
+PASS robustness mutation_056: exit 1, SYNTAX_ERROR
+PASS robustness mutation_057: exit 1, NAME_ERROR
+PASS robustness mutation_058: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_059: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_060: exit 1, LEXICAL_ERROR
+PASS robustness mutation_061: exit 1, SYNTAX_ERROR
+PASS robustness mutation_062: exit 1, NAME_ERROR
+PASS robustness mutation_063: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_064: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_065: exit 1, LEXICAL_ERROR
+PASS robustness mutation_066: exit 1, SYNTAX_ERROR
+PASS robustness mutation_067: exit 1, NAME_ERROR
+PASS robustness mutation_068: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_069: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_070: exit 1, LEXICAL_ERROR
+PASS robustness mutation_071: exit 1, SYNTAX_ERROR
+PASS robustness mutation_072: exit 1, NAME_ERROR
+PASS robustness mutation_073: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_074: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_075: exit 1, LEXICAL_ERROR
+PASS robustness mutation_076: exit 1, SYNTAX_ERROR
+PASS robustness mutation_077: exit 1, NAME_ERROR
+PASS robustness mutation_078: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_079: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_080: exit 1, LEXICAL_ERROR
+PASS robustness mutation_081: exit 1, SYNTAX_ERROR
+PASS robustness mutation_082: exit 1, NAME_ERROR
+PASS robustness mutation_083: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_084: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_085: exit 1, LEXICAL_ERROR
+PASS robustness mutation_086: exit 1, SYNTAX_ERROR
+PASS robustness mutation_087: exit 1, NAME_ERROR
+PASS robustness mutation_088: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_089: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_090: exit 1, LEXICAL_ERROR
+PASS robustness mutation_091: exit 1, SYNTAX_ERROR
+PASS robustness mutation_092: exit 1, NAME_ERROR
+PASS robustness mutation_093: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_094: exit 1, UNSUPPORTED_FEATURE
+PASS robustness mutation_095: exit 1, LEXICAL_ERROR
+PASS robustness mutation_096: exit 1, SYNTAX_ERROR
+PASS robustness mutation_097: exit 1, NAME_ERROR
+PASS robustness mutation_098: exit 1, CONTROL_FLOW_ERROR
+PASS robustness mutation_099: exit 1, UNSUPPORTED_FEATURE
+
+FULL NATIVE CASE RUN
+Large test source: 37710 bytes; 4217 tokens
+positive: 31/31 passed
+negative: 40/40 passed
+robustness: 100/100 passed
+TOTAL: 171/171 passed
+python3 scripts/release_audit.py
+PASS: help — exit 0
+PASS: version — cminorcc learning scaffold 0.6
+PASS: capabilities — {   "language": "C Minor SRS v1.0",   "compiler_version": "0.6",   "target": "Linux x86-64, System V AMD64 ABI, ELF",   "backend": "llvm",   "backend_version": "Ubuntu LLVM version 21.1.8",   "input": "one .cm or .c file",   "types": [     "int (signed 32-bit)",     "void return"   ],   "parameters_max": 6,   "preprocessing": false,   "line_splicin
+PASS: missing source file — exit 1; error [IO_ERROR]: [Errno 2] No such file or directory: '/tmp/cminor-release-apbuk5u3/absent.cm'
+PASS: two input files — exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    
+PASS: mutually exclusive actions — exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    
+PASS: unsupported backend — exit 2; usage: cminorcc [-h] [--version] [--dump-tokens | --dump-ast | --check |
+                --dump-symbols | --dump-ir | --emit-backend-ir |
+                --capabilities] [--backend {llvm}] [-o O]
+    
+PASS: check without backend — exit 0; 
+PASS: deterministic stage dumps — five identical stage outputs; no .s created
+PASS: backend output preservation — exit 1; preserved=True
+PASS: invalid output directory — exit 1; error [IO_ERROR]: [Errno 2] No such file or directory: '/tmp/cminor-release-apbuk5u3/missing_directory/.cminor-hc71443p'
+PASS: unwritable output preserves old file — exit 1; old output preserved=True
+PASS: deterministic default assembly — exits 0/0; 2038 bytes
+PASS: structured filename handling — exit 0; metacharacter filename compiled as data
+14/14 supplemental checks passed; review evidence/release/audit.csv

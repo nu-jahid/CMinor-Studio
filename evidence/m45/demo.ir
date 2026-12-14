@@ -1,0 +1,48 @@
+function square(v1) -> int [symbol 0]
+  slot v1: n (parameter)
+entry:
+  t1 = read v1
+  t2 = read v1
+  t3 = multiply t1, t2
+  return t3
+end function
+
+function main() -> int [symbol 2]
+  slot v3: total
+  slot v4: i
+entry:
+  t1 = constant 0
+  write v3, t1
+  t2 = constant 1
+  write v4, t2
+  jump loop.cond.1
+loop.cond.1:
+  t3 = read v4
+  t4 = constant 3
+  t5 = less_equal t3, t4
+  branch t5, loop.body.2, loop.end.3
+loop.body.2:
+  t6 = read v3
+  t7 = read v4
+  t8 = call 0, t7
+  t9 = add t6, t8
+  write v3, t9
+  jump loop.update.4
+loop.update.4:
+  t10 = read v4
+  t11 = constant 1
+  t12 = add t10, t11
+  write v4, t12
+  jump loop.cond.1
+loop.end.3:
+  t13 = read v3
+  t14 = constant 14
+  t15 = not_equal t13, t14
+  branch t15, if.then.5, if.end.7
+if.then.5:
+  t16 = constant 1
+  return t16
+if.end.7:
+  t17 = constant 0
+  return t17
+end function

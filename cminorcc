@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""CMinor Studio CLI: source to assembly through student IR and LLVM llc."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from compiler.lexer import Lexer, LexError
+from compiler.parser import Parser, ParseError
+from compiler.ast_nodes import dump_ast
+from compiler.semantics import SemanticAnalyzer, SemanticError
+from compiler.ir_builder import IRBuilder
+from compiler.llvm_backend import LLVMLowering
+
+VERSION = '0.6'
+BACKEND_ARGS = ['llc', '-O0', '-mtriple=x86_64-pc-linux-gnu', '-filetype=asm']
+
+class CommandParser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(2, f'error [COMMAND_ERROR]: {message}\n')
+
+class BackendError(Exception):
+    pass
+
+
+def tool(args):
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise BackendError(f'command {args!r}; exit status unavailable: {e}') from e
+    if p.returncode:
+        raise BackendError(f'command {args!r}; exit status {p.returncode}: {p.stderr.strip()}')
+    return p.stdout
+
+
+def atomic_text(path, text):
+    with tempfile.TemporaryDirectory(prefix='.cminor-', dir=path.parent) as tmp:
+        candidate = Path(tmp) / 'output'
+        candidate.write_text(text, encoding='utf-8')
+        os.replace(candidate, path)
+
+
+def emit_assembly(llvm, path):
+    # Same-directory temporary output allows atomic replacement of old assembly.
+    with tempfile.TemporaryDirectory(prefix='.cminor-', dir=path.parent) as tmp:
+        ll, asm = Path(tmp) / 'module.ll', Path(tmp) / 'module.s'
+        ll.write_text(llvm, encoding='utf-8')
+        tool(BACKEND_ARGS + [str(ll), '-o', str(asm)])
+        if not asm.is_file() or asm.stat().st_size == 0:
+            raise BackendError(f'{BACKEND_ARGS!r}: backend reported success but produced no assembly')
+        os.replace(asm, path)
+
+
+def capabilities():
+    # Capabilities are observable even when the optional tool installation is broken.
+    try:
+        version = tool(['llc', '--version']).splitlines()[0]
+    except BackendError as e:
+        version = f'unavailable: {e}'
+    return {'language': 'C Minor SRS v1.0', 'compiler_version': VERSION,
+            'target': 'Linux x86-64, System V AMD64 ABI, ELF', 'backend': 'llvm',
+            'backend_version': version, 'input': 'one .cm or .c file',
+            'types': ['int (signed 32-bit)', 'void return'], 'parameters_max': 6,
+            'preprocessing': False, 'line_splicing': False,
+            'exclusions': 'globals, arrays, pointers, extra types, external calls, strings, ++/--, bitwise operators, full C23',
+            'resource_limits': {'parameters_max': 6, 'fixed_source_byte_cap': None, 'fixed_token_cap': None, 'other_limits': 'Python recursion and available memory; controlled LIMIT_ERROR where possible', 'baseline_capacity_tests': 'See evidence/m6/results.txt for locally observed boundary tests (32 KiB, 4000 tokens, 16 nesting levels, 32 functions, 64 locals, 2048-character line).'},
+            'optional_extensions': []}
+
+
+def main():
+    p = CommandParser(description='CMinor Studio — student IR and LLVM backend')
+    p.add_argument('--version', action='version', version=f'cminorcc learning scaffold {VERSION}')
+    actions = p.add_mutually_exclusive_group()
+    for option in ('dump-tokens', 'dump-ast', 'check', 'dump-symbols', 'dump-ir', 'emit-backend-ir', 'capabilities'):
+        actions.add_argument('--' + option, action='store_true')
+    p.add_argument('--backend', choices=['llvm'], default='llvm')
+    p.add_argument('-o', type=Path)
+    p.add_argument('source', nargs='?')
+    a = p.parse_args()
+    if a.capabilities:
+        if a.source or a.o: p.error('--capabilities does not accept input or output files')
+        print(json.dumps(capabilities(), indent=2))
+        return 0
+    if not a.source: p.error('exactly one source file is required')
+    path = Path(a.source)
+    if path.suffix not in {'.cm', '.c'}: p.error('source must have .cm or .c extension')
+    if a.o and (a.dump_tokens or a.dump_ast or a.check or a.dump_symbols or a.dump_ir):
+        p.error('-o is not valid with --check or --dump-*')
+    output = a.o or (None if a.emit_backend_ir else path.with_suffix('.s'))
+    try:
+        if output and output.resolve() == path.resolve():
+            p.error('output must not overwrite the source file')
+        source = path.read_bytes().decode('utf-8', errors='surrogateescape')
+        tokens = Lexer(source, str(path)).scan()
+        if a.dump_tokens:
+            for t in tokens:
+                print(f'{t.path}:{t.line}:{t.column} {t.kind:<12} {t.text!r}')
+            return 0
+        program = Parser(tokens).parse()
+        if a.dump_ast:
+            print(dump_ast(program)); return 0
+        analysis = SemanticAnalyzer().analyze(program)
+        if a.check: return 0
+        if a.dump_symbols:
+            print(analysis.dump_symbols()); return 0
+        ir = IRBuilder().build(program)
+        if a.dump_ir:
+            print(ir.dump()); return 0
+        llvm = LLVMLowering().lower(ir)
+        if a.emit_backend_ir:
+            if output: atomic_text(output, llvm)
+            else: print(llvm, end='')
+        else:
+            emit_assembly(llvm, output)
+        return 0
+    except (LexError, ParseError, SemanticError) as e:
+        print(e, file=sys.stderr)
+    except BackendError as e:
+        print(f'error [BACKEND_ERROR]: {e}', file=sys.stderr)
+    except OSError as e:
+        print(f'error [IO_ERROR]: {e}', file=sys.stderr)
+    except (RecursionError, MemoryError):
+        print(f'{path}: error [LIMIT_ERROR]: compiler resource limit exceeded', file=sys.stderr)
+    return 1
+
+if __name__ == '__main__':
+    sys.exit(main())

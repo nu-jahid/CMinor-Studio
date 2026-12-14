@@ -1,0 +1,302 @@
+{
+  "scopes": [
+    {
+      "id": 0,
+      "kind": "file",
+      "parent": null,
+      "location": null
+    },
+    {
+      "id": 1,
+      "kind": "function",
+      "parent": 0,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "id": 2,
+      "kind": "function",
+      "parent": 0,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "id": 3,
+      "kind": "for",
+      "parent": 2,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 5
+      }
+    },
+    {
+      "id": 4,
+      "kind": "block",
+      "parent": 3,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 40
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "id": 0,
+      "name": "square",
+      "kind": "function",
+      "type": "int",
+      "scope": 0,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 1
+      },
+      "parameter_types": [
+        "int"
+      ],
+      "declarations": [
+        {
+          "path": "examples/demo.cm",
+          "line": 1,
+          "column": 1
+        }
+      ],
+      "definition": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "id": 1,
+      "name": "n",
+      "kind": "parameter",
+      "type": "int",
+      "scope": 1,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 12
+      }
+    },
+    {
+      "id": 2,
+      "name": "main",
+      "kind": "function",
+      "type": "int",
+      "scope": 0,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 5,
+        "column": 1
+      },
+      "parameter_types": [],
+      "declarations": [
+        {
+          "path": "examples/demo.cm",
+          "line": 5,
+          "column": 1
+        }
+      ],
+      "definition": {
+        "path": "examples/demo.cm",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "total",
+      "kind": "local",
+      "type": "int",
+      "scope": 2,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 6,
+        "column": 5
+      }
+    },
+    {
+      "id": 4,
+      "name": "i",
+      "kind": "local",
+      "type": "int",
+      "scope": 3,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 10
+      }
+    }
+  ],
+  "resolutions": [
+    {
+      "name": "n",
+      "use": "variable",
+      "scope": 1,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 2,
+        "column": 12
+      },
+      "symbol_id": 1,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 12
+      }
+    },
+    {
+      "name": "n",
+      "use": "variable",
+      "scope": 1,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 2,
+        "column": 16
+      },
+      "symbol_id": 1,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 12
+      }
+    },
+    {
+      "name": "i",
+      "use": "variable",
+      "scope": 3,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 21
+      },
+      "symbol_id": 4,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 10
+      }
+    },
+    {
+      "name": "i",
+      "use": "variable",
+      "scope": 3,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 29
+      },
+      "symbol_id": 4,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 10
+      }
+    },
+    {
+      "name": "i",
+      "use": "variable",
+      "scope": 3,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 33
+      },
+      "symbol_id": 4,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 10
+      }
+    },
+    {
+      "name": "total",
+      "use": "variable",
+      "scope": 4,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 8,
+        "column": 9
+      },
+      "symbol_id": 3,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 6,
+        "column": 5
+      }
+    },
+    {
+      "name": "total",
+      "use": "variable",
+      "scope": 4,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 8,
+        "column": 17
+      },
+      "symbol_id": 3,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 6,
+        "column": 5
+      }
+    },
+    {
+      "name": "square",
+      "use": "call",
+      "scope": 4,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 8,
+        "column": 25
+      },
+      "symbol_id": 0,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "name": "i",
+      "use": "variable",
+      "scope": 4,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 8,
+        "column": 32
+      },
+      "symbol_id": 4,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 7,
+        "column": 10
+      }
+    },
+    {
+      "name": "total",
+      "use": "variable",
+      "scope": 2,
+      "location": {
+        "path": "examples/demo.cm",
+        "line": 10,
+        "column": 9
+      },
+      "symbol_id": 3,
+      "declaration": {
+        "path": "examples/demo.cm",
+        "line": 6,
+        "column": 5
+      }
+    }
+  ]
+}

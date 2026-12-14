@@ -1,0 +1,28 @@
+test_errors (test_lexer.LexerTests.test_errors) ... ok
+test_locations (test_lexer.LexerTests.test_locations) ... ok
+test_valid (test_lexer.LexerTests.test_valid) ... ok
+test_associativity (test_parser.ParserTests.test_associativity) ... ok
+test_dangling_else (test_parser.ParserTests.test_dangling_else) ... ok
+test_deterministic_dump (test_parser.ParserTests.test_deterministic_dump) ... ok
+test_group_and_span (test_parser.ParserTests.test_group_and_span) ... ok
+test_invalid_forms (test_parser.ParserTests.test_invalid_forms) ... ok
+test_nesting_minimum (test_parser.ParserTests.test_nesting_minimum) ... ok
+test_precedence (test_parser.ParserTests.test_precedence) ... ok
+test_prototypes (test_parser.ParserTests.test_prototypes) ... ok
+test_valid_forms (test_parser.ParserTests.test_valid_forms) ... ok
+test_annotations (test_semantics.SemanticTests.test_annotations) ... ok
+test_calls (test_semantics.SemanticTests.test_calls) ... ok
+test_cli_check_and_errors (test_semantics.SemanticTests.test_cli_check_and_errors) ... ok
+test_deterministic_symbols (test_semantics.SemanticTests.test_deterministic_symbols) ... ok
+test_loop_control (test_semantics.SemanticTests.test_loop_control) ... ok
+test_minimum_scope_capacity (test_semantics.SemanticTests.test_minimum_scope_capacity) ... ok
+test_names (test_semantics.SemanticTests.test_names) ... ok
+test_return_rules (test_semantics.SemanticTests.test_return_rules) ... ok
+test_shadowing_and_resolution (test_semantics.SemanticTests.test_shadowing_and_resolution) ... ok
+test_types (test_semantics.SemanticTests.test_types) ... ok
+test_valid_programs (test_semantics.SemanticTests.test_valid_programs) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.173s
+
+OK
